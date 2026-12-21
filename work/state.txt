@@ -15,3 +15,4 @@ d3 Pane:TikTok LIVE Studio | Document:TikTok LIVE Studio | Text:TikTok LIVE Stud
 tick 5
 tick 10
 tick 15
+tick 20
