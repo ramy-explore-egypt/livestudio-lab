@@ -1,27 +1,3 @@
-start 2026-12-21T21:26:53.4192897+00:00
+start 2026-12-21T22:52:47.9955672+00:00
 install 0
 at login screen
-login clicked@220,428
-phoneclick clicked@350,214
-d1 Pane:TikTok LIVE Studio | Document:TikTok LIVE Studio | Text:TikTok LIVE Studio | Text:English | Text:Back | Text:Log in to TikTok | Text:Email / Username | Text:Phone | Text:US | Text: + | Text:1 | Edit:Phone number | Edit:6-digit code | Text:Send code | Text:Log in with password | Button:Log in | Text:Other options | Text:Log in on tiktok.com | Text:Continue with Google | Text:See all | Text:Scan to log in | Text:Use your phone camera to scan the QR code. Or go to TikTok app > Profile >  | Text: > My QR code >  | Text:By continuing, you agree to our | Text:  | Hyperlink:Terms of Service | Text:  | Text:and acknowledge that you have read our | Text:  | Hyperlink:Privacy Policy | Text:  | Text:to learn how we collect, use and share your data and our | Text:  | Hyperlink:Cookies Policy | Text:  | Text:to learn how we use cookies. | Text:Version | Text::  | Text:1.42.4
-cc clicked@220,264 [US]
-cc2 Pane:TikTok LIVE Studio | Document:TikTok LIVE Studio | Text:TikTok LIVE Studio | Text:English | Text:Back | Text:Log in to TikTok | Text:Email / Username | Text:Phone | Text:EG | Text: + | Text:20 | Edit:Phone number | Edit:6-digit code | Text:Send code | Text:Log in with password | Button:Log in | Text:Other options | Text:Log in on tiktok.com | Text:Continue with Google | Text:See all | Text:Scan to log in | Text:Use your phone camera to scan the QR code. Or go to TikTok app > Profile >  | Text: > My QR code >  | Text:By continuing, you agree to our | Text:  | Hyperlink:Terms of Service | Text:  | Text:and acknowledge that you have read our | Text:  | Hyperlink:Privacy Policy | Text:  | Text:to learn how we collect, use and share your data and our | Text:  | Hyperlink:Cookies Policy | Text:  | Text:to learn how we use cookies. | Text:Version | Text::  | Text:1.42.4
-edits 2
-edit0 name: Phone number
-typed number
-d2 Pane:TikTok LIVE Studio | Document:TikTok LIVE Studio | Text:TikTok LIVE Studio | Text:English | Text:Back | Text:Log in to TikTok | Text:Email / Username | Text:Phone | Text:EG | Text: + | Text:20 | Edit:Phone number | Edit:6-digit code | Text:Send code | Text:Log in with password | Button:Log in | Text:Other options | Text:Log in on tiktok.com | Text:Continue with Google | Text:See all | Text:Scan to log in | Text:Use your phone camera to scan the QR code. Or go to TikTok app > Profile >  | Text: > My QR code >  | Text:By continuing, you agree to our | Text:  | Hyperlink:Terms of Service | Text:  | Text:and acknowledge that you have read our | Text:  | Hyperlink:Privacy Policy | Text:  | Text:to learn how we collect, use and share your data and our | Text:  | Hyperlink:Cookies Policy | Text:  | Text:to learn how we use cookies. | Text:Version | Text::  | Text:1.42.4
-send clicked@472,318 []
-d3 Pane:TikTok LIVE Studio | Document:TikTok LIVE Studio | Text:TikTok LIVE Studio | Text:English | Text:Back | Text:Log in to TikTok | Text:Email / Username | Text:Phone | Text:EG | Text: + | Text:20 | Edit:Phone number | Edit:6-digit code | Text:Resend in 54s | Text:Log in with password | Button:Log in | Text:Other options | Text:Log in on tiktok.com | Text:Continue with Google | Text:See all | Text:Scan to log in | Text:Use your phone camera to scan the QR code. Or go to TikTok app > Profile >  | Text: > My QR code >  | Text:By continuing, you agree to our | Text:  | Hyperlink:Terms of Service | Text:  | Text:and acknowledge that you have read our | Text:  | Hyperlink:Privacy Policy | Text:  | Text:to learn how we collect, use and share your data and our | Text:  | Hyperlink:Cookies Policy | Text:  | Text:to learn how we use cookies. | Text:Version | Text::  | Text:1.42.4
-tick 5
-tick 10
-tick 15
-tick 20
-codefield clicked@310,318
-code entered len 6
-loginbtn clicked@359,396
-afterlogin Pane:TikTok LIVE Studio | Document:TikTok LIVE Studio | Text:TikTok LIVE Studio | Text:English | Text:Back | Text:Log in to TikTok | Text:Email / Username | Text:Phone | Text:EG | Text: + | Text:20 | Edit:Phone number | Edit:6-digit code | Text:Resend code | Text:Log in with password | Button:Log in | Text:Other options | Text:Log in on tiktok.com | Text:Continue with Google | Text:See all | Text:Scan to log in | Text:Use your phone camera to scan the QR code. Or go to TikTok app > Profile >  | Text: > My QR code >  | Text:By continuing, you agree to our | Text:  | Hyperlink:Terms of Service | Text:  | Text:and acknowledge that you have read our | Text:  | Hyperlink:Privacy Policy | Text:  | Text:to learn how we collect, use and share your data and our | Text:  | Hyperlink:Cookies Policy | Text:  | Text:to learn how we use cookies. | Text:Version | Text::  | Text:1.42.4
-tick 25
-tick 30
-tick 35
-tick 40
-end
