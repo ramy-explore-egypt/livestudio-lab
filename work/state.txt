@@ -18,3 +18,4 @@ tick 30
 tick 40
 tick 50
 tick 60
+tick 70
