@@ -1,0 +1,125 @@
+name: win1
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: login
+        shell: pwsh
+        continue-on-error: true
+        env:
+          PHONE: ${{ secrets.PHONE }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          New-Item -ItemType Directory -Force work | Out-Null
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          function Push($m) { git add -A work 2>$null; git commit -m $m 2>$null | Out-Null; git pull --rebase 2>$null | Out-Null; git push 2>$null | Out-Null }
+          function Mask($t) { if (-not $t) { return $t }; $x = $t -replace $env:PHONE, "***"; return ($x -replace "208857633", "***") }
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class M { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e); }
+          "@
+          $s = "work/state.txt"
+          "start $(Get-Date -Format o)" | Set-Content $s
+          $exe = Get-ChildItem "$env:ProgramFiles\TikTok LIVE Studio" -Recurse -Filter "TikTok LIVE Studio.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) {
+            curl.exe -sSL -o C:\ls.exe "https://www.tiktok.com/tos-live-studio/releases/979472295/1.41.2/win32-x64/tiktok_live_studio-1.41.2-x64.exe"
+            $ip = Start-Process -FilePath C:\ls.exe -ArgumentList "/S" -PassThru
+            $ip.WaitForExit(900000) | Out-Null
+            "install $($ip.ExitCode)" | Add-Content $s
+            $exe = Get-ChildItem "$env:ProgramFiles\TikTok LIVE Studio" -Recurse -Filter "TikTok LIVE Studio.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          } else { "cache hit" | Add-Content $s }
+          if ($exe) { Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName }
+          function Shot($n) { $vs = [System.Windows.Forms.SystemInformation]::VirtualScreen; $b = New-Object System.Drawing.Bitmap $vs.Width, $vs.Height; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($vs.X, $vs.Y, 0, 0, $b.Size); $b.Save("work/s$n.png", [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $b.Dispose() }
+          function Tree { $pr = Get-Process | Where-Object { $_.ProcessName -match "TikTok|LIVE Studio|LiveStudio" -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1; if (-not $pr) { return $null }; return [System.Windows.Automation.AutomationElement]::FromHandle($pr.MainWindowHandle) }
+          function Dump { $r = Tree; if (-not $r) { return "nowindow" }; $a = $r.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); $n = @(); foreach ($e in $a) { if ($e.Current.Name) { $n += ($e.Current.ControlType.ProgrammaticName -replace "ControlType\.","") + ":" + $e.Current.Name } }; return (Mask ($n -join " | ")) }
+          function ClickEl($e) { $r = $e.Current.BoundingRectangle; $x = [int]($r.Left + $r.Width/2); $y = [int]($r.Top + $r.Height/2); [M]::SetCursorPos($x,$y) | Out-Null; Start-Sleep -Milliseconds 400; [M]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 80; [M]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 800; return "clicked@$x,$y" }
+          function Pick($q, $ct) { $r = Tree; if (-not $r) { return $null }; $a = $r.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $a) { if ($e.Current.Name -and $e.Current.Name.ToLower().Contains($q.ToLower())) { if (-not $ct -or $e.Current.ControlType.ProgrammaticName -eq ("ControlType." + $ct)) { return $e } } }; return $null }
+          function PickExact($nm, $ct) { $r = Tree; if (-not $r) { return $null }; $a = $r.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $a) { if ($e.Current.Name -eq $nm) { if (-not $ct -or $e.Current.ControlType.ProgrammaticName -eq ("ControlType." + $ct)) { return $e } } }; return $null }
+          for ($w = 0; $w -lt 45; $w++) { Start-Sleep -Seconds 20; $d = Dump; if ($d -match "Log in to TikTok") { break } }
+          "at login screen" | Add-Content $s
+          Push "ready"
+          $login = Pick "Log in to begin"
+          if ($login) { "login " + (ClickEl $login) | Add-Content $s } else { [System.Windows.Forms.SendKeys]::SendWait("{TAB}"); Start-Sleep -Milliseconds 700; [System.Windows.Forms.SendKeys]::SendWait("~"); "login keys" | Add-Content $s }
+          Start-Sleep -Seconds 8
+          $ph = $null
+          $r0 = Tree
+          if ($r0) { $a0 = $r0.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $a0) { if ($e.Current.Name -eq "Phone") { $ph = $e; break } } }
+          if ($ph) { "phoneclick " + (ClickEl $ph) | Add-Content $s } else { "phone notfound" | Add-Content $s }
+          Start-Sleep -Seconds 3
+          "d1 " + (Dump) | Add-Content $s
+          Push "phone"
+          $cc = $null
+          $rc = Tree
+          if ($rc) { $ac = $rc.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $ac) { $nm = ""; if ($e.Current.Name) { $nm = $e.Current.Name }; if ($nm -eq "US" -or $nm -eq "CA" -or $nm -eq "GB" -or $nm -eq "AU") { $cc = $e; break } } }
+          if ($cc) { "cc " + (ClickEl $cc) + " [" + $cc.Current.Name + "]" | Add-Content $s } else { "cc notfound" | Add-Content $s }
+          Start-Sleep -Seconds 2
+          [System.Windows.Forms.SendKeys]::SendWait("Egypt")
+          Start-Sleep -Seconds 2
+          [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+          Start-Sleep -Seconds 2
+          "cc2 " + (Dump) | Add-Content $s
+          Push "country"
+          $r = Tree
+          $edits = @()
+          if ($r) { $a = $r.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $a) { if ($e.Current.ControlType.ProgrammaticName -eq "ControlType.Edit") { $edits += $e } } }
+          "edits $($edits.Count)" | Add-Content $s
+          if ($edits.Count -gt 0) {
+            $en = $edits[0].Current.Name
+            "edit0 name: $en" | Add-Content $s
+            if ($en -notmatch "Email") { ClickEl $edits[0] | Out-Null; Set-Clipboard -Value $env:PHONE; [System.Windows.Forms.SendKeys]::SendWait("^a"); [System.Windows.Forms.SendKeys]::SendWait("^v"); "typed number" | Add-Content $s }
+            else { "skipped typing: still email field" | Add-Content $s }
+          }
+          Start-Sleep -Seconds 3
+          "d2 " + (Dump) | Add-Content $s
+          Push "number"
+          $btn = $null
+          $r3 = Tree
+          if ($r3) { $a3 = $r3.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $a3) { $nm = ""; if ($e.Current.Name) { $nm = $e.Current.Name }; if ($nm -match "Google") { continue }; if ($nm -eq "Send code" -or $nm -eq "Send Code" -or $nm -eq "Send a code") { $btn = $e; break } } }
+          if ($btn) { "send " + (ClickEl $btn) + " [" + $btn.Current.Name + "]" | Add-Content $s } else { "send notfound" | Add-Content $s }
+          Start-Sleep -Seconds 8
+          "d3 " + (Dump) | Add-Content $s
+          Push "send"
+          $used = @{}
+          for ($i = 4; $i -le 40; $i++) {
+            Start-Sleep -Seconds 20
+            git pull --rebase 2>$null | Out-Null
+            $d = Dump
+            if ($d -notmatch "Log in to TikTok") { "SIGNEDIN " + $d | Add-Content $s; Shot 50; Push "signedin"; break }
+            $c = ""
+            if (Test-Path code.txt) { $c = (Get-Content code.txt -Raw).Trim() }
+            if ($c.Length -ge 4 -and -not $used.ContainsKey($c)) {
+              $ce = $null
+              $rt = Tree
+              if ($rt) { $at = $rt.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition); foreach ($e in $at) { if ($e.Current.ControlType.ProgrammaticName -eq "ControlType.Edit" -and $e.Current.Name -match "code") { $ce = $e; break } } }
+              if ($ce) { "codefield " + (ClickEl $ce) | Add-Content $s } else { "codefield notfound" | Add-Content $s }
+              Start-Sleep -Milliseconds 700
+              Set-Clipboard -Value $c
+              [System.Windows.Forms.SendKeys]::SendWait("^a")
+              Start-Sleep -Milliseconds 300
+              [System.Windows.Forms.SendKeys]::SendWait("^v")
+              Start-Sleep -Seconds 2
+              $used[$c] = 1
+              "code entered len $($c.Length)" | Add-Content $s
+              $lb = PickExact "Log in" "Button"
+              if ($lb) { "loginbtn " + (ClickEl $lb) | Add-Content $s } else { [System.Windows.Forms.SendKeys]::SendWait("{ENTER}"); "login enter" | Add-Content $s }
+              Start-Sleep -Seconds 7
+              $da = Dump
+              "afterlogin " + $da | Add-Content $s
+              Push "login"
+              if ($da -notmatch "Log in to TikTok") { "SIGNEDIN2 " + $da | Add-Content $s; Shot 51; Push "signedin2"; break }
+            }
+            if ($i % 5 -eq 0) { "tick $i" | Add-Content $s; Push "p$i" }
+          }
+          "end" | Add-Content $s
+          Push "end"
